@@ -41,6 +41,13 @@ jobs:
             env:
               LOGLEVEL=DEBUG
             EXTRA: true
+          # ubuntu-26.04 has no Python 3.9 build, so 3.10 is its oldest
+          - python-version: '3.10'
+            os: ubuntu-26.04
+            EXTRA: true
+          - python-version: '3.14'
+            os: ubuntu-26.04
+            EXTRA: true
           - python-version: '3.14'
             os: macos-latest
             EXTRA: true
