@@ -28,7 +28,7 @@ permissions:
 jobs:
   bump-and-build:
     name: Compute version, build, and (if real) tag
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     outputs:
@@ -122,7 +122,7 @@ jobs:
   publish-testpypi:
     name: Publish to TestPyPI
     needs: bump-and-build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: testpypi
       url: https://test.pypi.org/project/cdx-toolkit/${{ needs.bump-and-build.outputs.version }}
@@ -146,7 +146,7 @@ jobs:
     name: Publish to PyPI
     needs: [bump-and-build, publish-testpypi]
     if: ${{ inputs.dry_run != true }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: release
       url: https://pypi.org/project/cdx-toolkit/${{ needs.bump-and-build.outputs.version }}
@@ -167,7 +167,7 @@ jobs:
     name: Create GitHub Release
     needs: [bump-and-build, publish-pypi]
     if: ${{ inputs.dry_run != true }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:

@@ -29,7 +29,7 @@ jobs:
         python-version: [
           '3.9', '3.10', '3.11', '3.12', '3.13', '3.14'
         ]
-        os: [ubuntu-latest]
+        os: [ubuntu-24.04]
         EXTRA: [false]  # used to force includes to get included
         # EXTRA runs should be either the oldest or the newest python.
         include:
@@ -37,9 +37,16 @@ jobs:
             os: ubuntu-22.04  # oldest version on github actions
             EXTRA: true
           - python-version: '3.14'
-            os: ubuntu-latest
+            os: ubuntu-24.04
             env:
               LOGLEVEL=DEBUG
+            EXTRA: true
+          # ubuntu-26.04 has no Python 3.9 build, so 3.10 is its oldest
+          - python-version: '3.10'
+            os: ubuntu-26.04
+            EXTRA: true
+          - python-version: '3.14'
+            os: ubuntu-26.04
             EXTRA: true
           - python-version: '3.14'
             os: macos-latest
@@ -119,7 +126,7 @@ jobs:
           - python-version: '3.9'
             os: ubuntu-22.04
           - python-version: '3.14'
-            os: ubuntu-latest
+            os: ubuntu-24.04
 
     steps:
       - name: checkout
